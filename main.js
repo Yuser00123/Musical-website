@@ -49,6 +49,11 @@ notename.set("A#", 466.2);
 
 oscillator.start();
 
+function get_frequency_for_different_octawaves(name, octave){
+    const baseFrequency = notename.get(name);
+    return baseFrequency * Math.pow(2, octave - 4);
+}
+
 function line(){
     ctx.strokeStyle = color.value;
     ctx.lineWidth = Number(lineWidth.value);
@@ -143,19 +148,36 @@ function toggle(){
 function handle(){
     reset = true;
     clearInterval(repeat);
+    
 
-    var userinput = String(input.value).toUpperCase();
+    var user_input = String(input.value).toUpperCase().trim();
+    if (user_input.includes(" ")){
+        var userinput = user_input.split(" ");
+    } else {
+        var userinput = user_input.split("");
+    }
     length = userinput.length;
     timepernote = 8000/length;
     var notelists = [];
 
     for(var i=0; i < userinput.length; i++){
-        var note = userinput.charAt(i);
-        var pitch = notename.get(note);
-
-        if (pitch == undefined || pitch == ""){
-            alert("Invalid note: " + note);
-            return
+        var note = userinput[i];
+        if (note.length === 1){
+            var pitch = notename.get(note);
+        } else if (note.length === 2){
+            if (note[1] === "#"){
+                var pitch = notename.get(note);
+            } else if (Number.isInteger(parseInt(note[1], 10))){
+                var octave = parseInt(note[1], 10);
+                var pitch = get_frequency_for_different_octawaves(note[0], octave);
+            }
+        } else if (note.length === 3){
+            if (note[1] === "#"){
+                var octave = parseInt(note[2], 10);
+                var pitch = get_frequency_for_different_octawaves(note[0]+"#", octave);
+            } else{
+                alert("Invalid note format...");
+            }
         }
         notelists.push(pitch);
     }
