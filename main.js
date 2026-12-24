@@ -41,6 +41,11 @@ notename.set("F", 349.2);
 notename.set("G", 392.0);
 notename.set("A", 440);
 notename.set("B", 493.9);
+notename.set("C#", 277.2);
+notename.set("D#", 311.1);
+notename.set("F#", 370.0);
+notename.set("G#", 415.3);
+notename.set("A#", 466.2);
 
 oscillator.start();
 
