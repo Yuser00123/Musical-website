@@ -47,6 +47,8 @@ notename.set("F#", 370.0);
 notename.set("G#", 415.3);
 notename.set("A#", 466.2);
 
+const valid_char = ["C", "D", "E", "F", "G", "A", "B"];
+
 oscillator.start();
 
 function get_frequency_for_different_octawaves(name, octave){
@@ -152,7 +154,27 @@ function handle(){
 
     var user_input = String(input.value).toUpperCase().trim();
     if (user_input.includes(" ")){
-        var userinput = user_input.split(" ");
+        let lst = user_input.split(" ");
+        for (var i=0; i<lst.length; i++){
+            if (lst[i].length === 1){
+                if (!(lst[i] in valid_char)) {
+                    return alert("Invalid note...");
+                } 
+            } else if (lst[i].length === 2) {
+                if (!(lst[i][0] in valid_char)) {
+                    return alert("Invalid note...");
+                }
+            } else if (lst[i].length === 3) {
+                if (!(lst[i][0] in valid_char)) {
+                    return alert("Invalid note...")
+                }
+            }
+        }
+        if (lst.includes("") || !(lst[0] in valid_char)){
+            return alert("Invalid note...")
+        } else {
+            var userinput = user_input.split(" ");
+        }
     } else if (user_input.split("").length === 1){
         var userinput = [user_input];
     } else if ((user_input.split("").length === 2) || (user_input.split("").includes("#")) || user_input.split("").length === 1 || user_input.split("").length === 3){
