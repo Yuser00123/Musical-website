@@ -157,6 +157,8 @@ function handle(){
         var userinput = [user_input];
     } else if ((user_input.split("").length === 2) || (user_input.split("").includes("#")) || user_input.split("").length === 1 || user_input.split("").length === 3){
         var userinput = [user_input];
+    } else {
+        return alert("Invalid note...")
     }
     length = userinput.length;
     timepernote = 8000/length;
