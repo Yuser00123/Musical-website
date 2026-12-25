@@ -161,7 +161,7 @@ function handle(){
                     return alert("Invalid note...");
                 } 
             } else if (lst[i].length === 2) {
-                if (!(valid_char.includes(lst[i[0]]))) {
+                if (!(valid_char.includes(lst[i][0]))) {
                     return alert("Invalid note...");
                 }
             } else if (lst[i].length === 3) {
@@ -170,7 +170,7 @@ function handle(){
                 }
             }
         }
-        if (lst.includes("") || !(lst[0] in valid_char)){
+        if (lst.includes("") || !(valid_char.includes(lst[0]))){
             return alert("Invalid note...")
         } else {
             var userinput = user_input.split(" ");
