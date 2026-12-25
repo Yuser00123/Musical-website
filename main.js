@@ -153,8 +153,10 @@ function handle(){
     var user_input = String(input.value).toUpperCase().trim();
     if (user_input.includes(" ")){
         var userinput = user_input.split(" ");
-    } else {
-        var userinput = user_input.split("");
+    } else if (user_input.split("").length === 1){
+        var userinput = [user_input];
+    } else if ((user_input.split("").length === 2) || (user_input.split("").includes("#")) || user_input.split("").length === 1 || user_input.split("").length === 3){
+        var userinput = [user_input];
     }
     length = userinput.length;
     timepernote = 8000/length;
