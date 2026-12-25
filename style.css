@@ -35,21 +35,15 @@
 }
 
 button{
-    width: 100px;
+    width: 150px;
+    height: 60px;
     border: 2.5px solid black;
     border-radius: 10px;
     font-weight: bold;
     font-size: 20px;
     font-family: 'Salsa', system-ui;
     margin: 8px;
-}
-
-#button{
-    height: 30px;
-}
-
-#record{
-    height: auto;
+    animation: updown 2s ease-in-out infinite alternate;
 }
 
 button:hover{
@@ -58,6 +52,7 @@ button:hover{
 
 button:active{
     background-color: #d3d3d3;
+    animation: click 0.2s ease alternate;
 }
 
 h1{
@@ -96,4 +91,22 @@ audio{
     border: 2px solid black;
     border-radius: 29px;
     margin: 10px;
+}
+
+@keyframes updown{
+    from{
+        transform: translate(0, 0);
+    }
+    to{
+        transform: translate(0, 7px);
+    }
+}
+
+@keyframes click{
+    from{
+        transform: scale(1);
+    }
+    to{
+        transform: scale(0.9);
+    }
 }
