@@ -157,15 +157,15 @@ function handle(){
         let lst = user_input.split(" ");
         for (var i=0; i<lst.length; i++){
             if (lst[i].length === 1){
-                if (!(lst[i] in valid_char)) {
+                if (!(valid_char.includes(lst[i]))) {
                     return alert("Invalid note...");
                 } 
             } else if (lst[i].length === 2) {
-                if (!(lst[i][0] in valid_char)) {
+                if (!(valid_char.includes(lst[i[0]]))) {
                     return alert("Invalid note...");
                 }
             } else if (lst[i].length === 3) {
-                if (!(lst[i][0] in valid_char)) {
+                if (!(valid_char.includes(lst[i][0]))) {
                     return alert("Invalid note...")
                 }
             }
