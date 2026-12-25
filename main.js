@@ -170,7 +170,7 @@ function handle(){
                 }
             }
         }
-        if (lst.includes("") || !(valid_char.includes(lst[0]))){
+        if (lst.includes("")){
             return alert("Invalid note...")
         } else {
             var userinput = user_input.split(" ");
