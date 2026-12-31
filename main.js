@@ -147,6 +147,16 @@ function toggle(){
     }
 }
 
+function play_piano_note(note, octave) {
+    audio.resume();
+    reset = true;
+    length = 1;
+    timepernote = 1000;
+    let notee = note.toUpperCase() + parseString((octave || 4));
+    freq = frequency(notename.get(notee));
+    drawSoundWave();
+}
+
 function handle(){
     reset = true;
     clearInterval(repeat);
