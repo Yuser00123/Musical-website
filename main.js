@@ -152,8 +152,8 @@ function play_piano_note(note, octave) {
     reset = true;
     length = 1;
     timepernote = 1000;
-    let notee = note.toUpperCase() + parseString((octave || 4));
-    freq = frequency(notename.get(notee));
+    let notee = note.toUpperCase() + (octave || 4);
+    frequency(notename.get(notee));
     drawSoundWave();
 }
 
